@@ -92,8 +92,8 @@ export default function ProjectList({ user }: { user: User | MockUser }) {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Invoice error");
-      const invoiceMsg = data.message 
-        ? `Mock invoice created: #${data.invoiceNumber} (${data.message})`
+      const invoiceMsg = data.mock
+        ? `Demo invoice created: #${data.invoiceNumber}`
         : `Invoice sent via Stripe: #${data.invoiceNumber}`;
       setMessage(invoiceMsg);
     } catch (err: any) {
