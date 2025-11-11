@@ -70,11 +70,11 @@ export default function InvoiceEditor({ project, isOpen, onClose, onSend }: Prop
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4"
       onClick={onClose}
     >
       <div
-        className="bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-md mx-4 shadow-2xl"
+        className="bg-slate-900 border border-slate-800 rounded-none sm:rounded-2xl p-4 sm:p-6 w-full h-full sm:h-auto sm:max-w-md sm:mx-4 shadow-2xl overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
@@ -109,7 +109,7 @@ export default function InvoiceEditor({ project, isOpen, onClose, onSend }: Prop
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs text-slate-400 mb-1">
+            <label className="block text-sm sm:text-xs text-slate-400 mb-2">
               Customer Email *
             </label>
             <input
@@ -117,13 +117,13 @@ export default function InvoiceEditor({ project, isOpen, onClose, onSend }: Prop
               required
               value={customerEmail}
               onChange={(e) => setCustomerEmail(e.target.value)}
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 outline-none focus:ring-1 focus:ring-sky-500"
+              className="w-full px-4 py-3 sm:px-3 sm:py-2 bg-slate-950 border border-slate-700 rounded-lg text-base sm:text-sm text-white placeholder-slate-500 outline-none focus:ring-1 focus:ring-sky-500 min-h-[44px] sm:min-h-0"
               placeholder="customer@example.com"
             />
           </div>
 
           <div>
-            <label className="block text-xs text-slate-400 mb-1">
+            <label className="block text-sm sm:text-xs text-slate-400 mb-2">
               Amount (€) *
             </label>
             <input
@@ -133,20 +133,20 @@ export default function InvoiceEditor({ project, isOpen, onClose, onSend }: Prop
               required
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 outline-none focus:ring-1 focus:ring-sky-500"
+              className="w-full px-4 py-3 sm:px-3 sm:py-2 bg-slate-950 border border-slate-700 rounded-lg text-base sm:text-sm text-white placeholder-slate-500 outline-none focus:ring-1 focus:ring-sky-500 min-h-[44px] sm:min-h-0"
               placeholder="0.00"
             />
           </div>
 
           <div>
-            <label className="block text-xs text-slate-400 mb-1">
+            <label className="block text-sm sm:text-xs text-slate-400 mb-2">
               Description
             </label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              rows={3}
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 outline-none focus:ring-1 focus:ring-sky-500 resize-none"
+              rows={4}
+              className="w-full px-4 py-3 sm:px-3 sm:py-2 bg-slate-950 border border-slate-700 rounded-lg text-base sm:text-sm text-white placeholder-slate-500 outline-none focus:ring-1 focus:ring-sky-500 resize-none"
               placeholder="Invoice description..."
             />
           </div>
@@ -157,18 +157,18 @@ export default function InvoiceEditor({ project, isOpen, onClose, onSend }: Prop
             </div>
           )}
 
-          <div className="flex gap-2 pt-2">
+          <div className="flex flex-col sm:flex-row gap-3 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 px-4 py-2 text-sm border border-slate-700 rounded-lg hover:bg-slate-800 transition-colors text-slate-300"
+              className="flex-1 px-4 py-3 sm:py-2 text-base sm:text-sm border border-slate-700 rounded-lg hover:bg-slate-800 active:bg-slate-700 transition-colors text-slate-300 min-h-[44px] sm:min-h-0"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={sending}
-              className="flex-1 px-4 py-2 text-sm bg-sky-500 hover:bg-sky-400 rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-white"
+              className="flex-1 px-4 py-3 sm:py-2 text-base sm:text-sm bg-sky-500 hover:bg-sky-400 active:bg-sky-600 rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-white min-h-[44px] sm:min-h-0"
             >
               {sending ? "Sending..." : "Send Invoice"}
             </button>

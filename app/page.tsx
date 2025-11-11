@@ -65,23 +65,23 @@ function Dashboard({ user }: { user: User | MockUser }) {
   const completed = projects.filter((p) => p.status === "completed").length;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 sm:space-y-4">
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-3">
-          <p className="text-[10px] text-slate-500">Total booked</p>
-          <p className="text-lg font-semibold text-sky-400">
+        <div className="bg-slate-900/70 border border-slate-800 rounded-xl sm:rounded-2xl p-4 sm:p-3">
+          <p className="text-xs sm:text-[10px] text-slate-500 mb-1">Total booked</p>
+          <p className="text-xl sm:text-lg font-semibold text-sky-400">
             {total.toLocaleString()}€
           </p>
         </div>
-        <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-3">
-          <p className="text-[10px] text-slate-500">Active projects</p>
-          <p className="text-lg font-semibold text-emerald-400">
+        <div className="bg-slate-900/70 border border-slate-800 rounded-xl sm:rounded-2xl p-4 sm:p-3">
+          <p className="text-xs sm:text-[10px] text-slate-500 mb-1">Active projects</p>
+          <p className="text-xl sm:text-lg font-semibold text-emerald-400">
             {active}
           </p>
         </div>
-        <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-3">
-          <p className="text-[10px] text-slate-500">Completed</p>
-          <p className="text-lg font-semibold text-slate-100">
+        <div className="bg-slate-900/70 border border-slate-800 rounded-xl sm:rounded-2xl p-4 sm:p-3">
+          <p className="text-xs sm:text-[10px] text-slate-500 mb-1">Completed</p>
+          <p className="text-xl sm:text-lg font-semibold text-slate-100">
             {completed}
           </p>
         </div>

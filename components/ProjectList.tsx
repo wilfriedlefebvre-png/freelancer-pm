@@ -119,58 +119,104 @@ export default function ProjectList({ user }: { user: User | MockUser }) {
         onClose={() => setEditingInvoice(null)}
         onSend={handleSendInvoice}
       />
-      <div className="mt-4 space-y-2">
+      <div className="mt-4 space-y-3">
         {message && (
-          <div className="text-[10px] text-sky-400 bg-slate-900/60 px-3 py-2 rounded-lg">
+          <div className="text-xs sm:text-[10px] text-sky-400 bg-slate-900/60 px-3 py-2 rounded-lg">
             {message}
           </div>
         )}
-      <div className="grid grid-cols-5 gap-2 text-[10px] text-slate-500 px-2">
-        <div>Client</div>
-        <div>Project</div>
-        <div className="text-right">Amount</div>
-        <div>Status</div>
-        <div className="text-right">Actions</div>
-      </div>
-      {projects.map((p) => (
-        <div
-          key={p.id}
-          className="grid grid-cols-5 gap-2 items-center bg-slate-900/60 border border-slate-800 rounded-xl px-2 py-2 text-[10px]"
-        >
-          <div className="font-medium text-slate-100 truncate">
-            {p.clientName}
-          </div>
-          <div className="text-slate-300 truncate">{p.projectName}</div>
-          <div className="text-right text-sky-400 font-semibold">
-            {p.amount.toLocaleString()}€
-          </div>
-          <div>
-            <select
-              value={p.status}
-              onChange={(e) => updateStatus(p.id, e.target.value as "active" | "completed" | "pending")}
-              className={`text-[10px] px-2 py-1 rounded-lg border border-slate-700 bg-slate-950 capitalize cursor-pointer transition-colors ${
-                p.status === "completed"
-                  ? "text-emerald-400"
-                  : p.status === "pending"
-                  ? "text-amber-400"
-                  : "text-sky-400"
-              } hover:bg-slate-800/50 hover:border-slate-600 focus:outline-none focus:ring-1 focus:ring-sky-500`}
-            >
-              <option value="active" className="bg-slate-900 text-sky-400">Active</option>
-              <option value="pending" className="bg-slate-900 text-amber-400">Pending</option>
-              <option value="completed" className="bg-slate-900 text-emerald-400">Completed</option>
-            </select>
-          </div>
-          <div className="flex justify-end gap-1">
-            <button
-              onClick={() => setEditingInvoice(p)}
-              className="px-2 py-1 border border-sky-500/70 rounded-lg hover:bg-sky-500/10 text-[10px]"
-            >
-              Edit Invoice
-            </button>
-          </div>
+        {/* Desktop table header - hidden on mobile */}
+        <div className="hidden sm:grid grid-cols-5 gap-2 text-[10px] text-slate-500 px-2">
+          <div>Client</div>
+          <div>Project</div>
+          <div className="text-right">Amount</div>
+          <div>Status</div>
+          <div className="text-right">Actions</div>
         </div>
-      ))}
+        {/* Mobile card layout */}
+        <div className="sm:hidden space-y-3">
+          {projects.map((p) => (
+            <div
+              key={p.id}
+              className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 space-y-3"
+            >
+              <div className="flex items-start justify-between">
+                <div className="flex-1">
+                  <h3 className="text-sm font-semibold text-white mb-1">{p.projectName}</h3>
+                  <p className="text-xs text-slate-400">Client: {p.clientName}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-lg font-semibold text-sky-400">{p.amount.toLocaleString()}€</p>
+                </div>
+              </div>
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+                <select
+                  value={p.status}
+                  onChange={(e) => updateStatus(p.id, e.target.value as "active" | "completed" | "pending")}
+                  className={`flex-1 text-xs px-3 py-2 rounded-lg border border-slate-700 bg-slate-950 capitalize cursor-pointer transition-colors ${
+                    p.status === "completed"
+                      ? "text-emerald-400"
+                      : p.status === "pending"
+                      ? "text-amber-400"
+                      : "text-sky-400"
+                  } focus:outline-none focus:ring-1 focus:ring-sky-500`}
+                >
+                  <option value="active" className="bg-slate-900 text-sky-400">Active</option>
+                  <option value="pending" className="bg-slate-900 text-amber-400">Pending</option>
+                  <option value="completed" className="bg-slate-900 text-emerald-400">Completed</option>
+                </select>
+                <button
+                  onClick={() => setEditingInvoice(p)}
+                  className="px-4 py-2 text-xs border border-sky-500/70 rounded-lg hover:bg-sky-500/10 active:bg-sky-500/20 transition-colors min-h-[44px]"
+                >
+                  Invoice
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+        {/* Desktop grid layout */}
+        <div className="hidden sm:block space-y-2">
+          {projects.map((p) => (
+            <div
+              key={p.id}
+              className="grid grid-cols-5 gap-2 items-center bg-slate-900/60 border border-slate-800 rounded-xl px-2 py-2 text-[10px]"
+            >
+              <div className="font-medium text-slate-100 truncate">
+                {p.clientName}
+              </div>
+              <div className="text-slate-300 truncate">{p.projectName}</div>
+              <div className="text-right text-sky-400 font-semibold">
+                {p.amount.toLocaleString()}€
+              </div>
+              <div>
+                <select
+                  value={p.status}
+                  onChange={(e) => updateStatus(p.id, e.target.value as "active" | "completed" | "pending")}
+                  className={`text-[10px] px-2 py-1 rounded-lg border border-slate-700 bg-slate-950 capitalize cursor-pointer transition-colors ${
+                    p.status === "completed"
+                      ? "text-emerald-400"
+                      : p.status === "pending"
+                      ? "text-amber-400"
+                      : "text-sky-400"
+                  } hover:bg-slate-800/50 hover:border-slate-600 focus:outline-none focus:ring-1 focus:ring-sky-500`}
+                >
+                  <option value="active" className="bg-slate-900 text-sky-400">Active</option>
+                  <option value="pending" className="bg-slate-900 text-amber-400">Pending</option>
+                  <option value="completed" className="bg-slate-900 text-emerald-400">Completed</option>
+                </select>
+              </div>
+              <div className="flex justify-end gap-1">
+                <button
+                  onClick={() => setEditingInvoice(p)}
+                  className="px-2 py-1 border border-sky-500/70 rounded-lg hover:bg-sky-500/10 text-[10px]"
+                >
+                  Edit Invoice
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </>
   );

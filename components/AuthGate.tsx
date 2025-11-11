@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactElement } from "react";
 import { auth, isFirebaseEnabled } from "@/lib/firebase";
 import {
   onAuthStateChanged,
@@ -12,7 +12,7 @@ import {
 import { storage, type MockUser } from "@/lib/storage";
 
 type Props = {
-  children: (user: User | MockUser) => JSX.Element;
+  children: (user: User | MockUser) => ReactElement;
 };
 
 export default function AuthGate({ children }: Props) {
@@ -93,7 +93,7 @@ export default function AuthGate({ children }: Props) {
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm outline-none focus:ring-1 focus:ring-sky-500"
+            className="w-full px-4 py-3 sm:px-3 sm:py-2 bg-slate-950 border border-slate-700 rounded-lg text-base sm:text-sm text-white placeholder-slate-500 outline-none focus:ring-1 focus:ring-sky-500 min-h-[44px] sm:min-h-0"
           />
           <input
             type="password"
@@ -101,7 +101,7 @@ export default function AuthGate({ children }: Props) {
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm outline-none focus:ring-1 focus:ring-sky-500"
+            className="w-full px-4 py-3 sm:px-3 sm:py-2 bg-slate-950 border border-slate-700 rounded-lg text-base sm:text-sm text-white placeholder-slate-500 outline-none focus:ring-1 focus:ring-sky-500 min-h-[44px] sm:min-h-0"
           />
           {error && (
             <div className="text-xs text-red-400">
@@ -110,7 +110,7 @@ export default function AuthGate({ children }: Props) {
           )}
           <button
             type="submit"
-            className="w-full py-2 rounded-lg text-sm font-medium bg-sky-500 hover:bg-sky-400 transition"
+            className="w-full py-3 sm:py-2 rounded-lg text-base sm:text-sm font-medium bg-sky-500 hover:bg-sky-400 active:bg-sky-600 transition-colors min-h-[44px] sm:min-h-0"
           >
             {mode === "login" ? "Sign In" : "Create Account"}
           </button>
@@ -142,7 +142,7 @@ export default function AuthGate({ children }: Props) {
               setUser(null);
             }
           }}
-          className="text-[10px] px-2 py-1 border border-slate-700 rounded-lg hover:bg-slate-800"
+          className="text-xs sm:text-[10px] px-3 py-2 sm:px-2 sm:py-1 border border-slate-700 rounded-lg hover:bg-slate-800 active:bg-slate-700 transition-colors min-h-[36px] sm:min-h-0"
         >
           Logout
         </button>
