@@ -24,3 +24,42 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Background image */
+.bg-background-image {
+  background-image: url('/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  position: relative;
+}
+
+/* Dark overlay to ensure text readability */
+.bg-background-image::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(2, 6, 23, 0.7); /* slate-950 with 70% opacity */
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Ensure text is white on dark background */
+.bg-slate-950,
+.bg-slate-900 {
+  color: white;
+}
+
+/* Ensure text is white on semi-transparent dark backgrounds */
+[class*="bg-slate-900"] {
+  color: white;
+}
+
+/* Ensure headings are white */
+h1, h2, h3, h4, h5, h6 {
+  color: white;
+}
